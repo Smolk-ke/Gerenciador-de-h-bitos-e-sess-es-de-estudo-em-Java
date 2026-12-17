@@ -1,0 +1,76 @@
+package app;
+
+import servico.Planejador;
+
+import java.util.Scanner;
+
+public class MenuTerminal {
+    private Planejador planejador = new Planejador();
+    private Scanner sc = new Scanner(System.in);
+
+    public void iniciar(){
+        String opcao = "";
+
+        while (!opcao.equals("0")){
+            System.out.println("1 - Cadastrar matéria");
+            System.out.println("2 - Listar matérias");
+            System.out.println("3 - Alterar meta semanal");
+            System.out.println("0 - Sair");
+            System.out.print("Opção: ");
+            opcao = sc.nextLine();
+
+            switch (opcao){
+                case "1":
+                    cadastrar();
+                    break;
+
+                case "2":
+                    planejador.listarMaterias();
+                    break;
+
+                case "3":
+                    alterarMeta();
+                    break;
+
+                case "0":
+                    System.out.println("Encerrando o programa");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida.");
+                    break;
+            }
+        }
+    }
+
+    private void cadastrar() {
+        String nome;
+        int meta;
+
+        System.out.print("Informe a matéria: ");
+        nome = sc.nextLine();
+        System.out.printf("Informe a meta semanal da matéria %s: ", nome);
+        try {
+            meta = Integer.parseInt(sc.nextLine());
+            planejador.cadastrarMateria(nome, meta);
+        } catch (NumberFormatException e) {
+            System.out.println("A meta precisa ser um número inteiro.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Recusou: " + e.getMessage());
+        }
+    }
+
+    private void alterarMeta(){
+        System.out.print("Informe a matéria: ");
+        String nomeMateria = sc.nextLine();
+        System.out.print("Informe a nova meta: ");
+        try {
+            int novaMeta = Integer.parseInt(sc.nextLine());
+            planejador.alterarMeta(nomeMateria, novaMeta);
+        } catch (NumberFormatException e) {
+            System.out.println("A meta precisa ser um número inteiro.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Recusou: " + e.getMessage());
+        }
+    }
+}
