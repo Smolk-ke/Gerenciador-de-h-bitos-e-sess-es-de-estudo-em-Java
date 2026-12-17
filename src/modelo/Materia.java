@@ -1,5 +1,7 @@
 package modelo;
 
+import servico.Planejador;
+
 public class Materia {
     private String nome;
     private int metaSemanal;
@@ -32,5 +34,4 @@ public class Materia {
         validarMeta(meta);
         metaSemanal = meta;
     }
-
 }
