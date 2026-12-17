@@ -56,4 +56,14 @@ public class Planejador {
             System.out.println("=======================================");
         }
     }
+
+    public int somarMinutos(String nomeMateria){
+        int total = 0;
+        for(SessaoEstudo s : sessoes){
+            if (s.getMateriaSessao().getNome().equalsIgnoreCase(nomeMateria)){
+                total += s.getDuracaoMinutos();
+            }
+        }
+        return total;
+    }
 }

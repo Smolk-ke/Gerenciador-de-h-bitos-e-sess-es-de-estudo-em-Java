@@ -32,6 +32,7 @@ classDiagram
             +buscarMateria(String nome) Materia
             +registrarSessao(String nomeMateria, LocalDateTime inicio, int duracaoMinutos) void
             +listarSessoes() void
+            +somarMinutos(String nomeMateria) int
         }
         class Cronometro {
             -LocalDateTime inicio
